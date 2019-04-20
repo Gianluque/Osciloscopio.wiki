@@ -11,7 +11,7 @@ Para la lectura de los canales analógicos, se habilitaron dos canales del ADC, 
 
 Antes de enviar la data mediante puerto serial fue necesario establecer un protocolo de comunicación de manera que se pueda garantizar que la data sea enviada de la forma correcta. EL ADC almacena por defecto la data de la siguiente manera:
 
-### 0000XXXX   XXXXXXXX   0000XXXX   XXXXXXXX  
+![imagen](https://user-images.githubusercontent.com/38341153/56459251-e6b1d300-635e-11e9-988a-907a8772d8a7.png)
 
 Para poder enviar la data de forma segura, se tomó como protocolo de comunicación la siguiente estructura:
 
