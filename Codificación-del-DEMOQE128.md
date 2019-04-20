@@ -3,7 +3,7 @@ La codificación encargada del procesamiento y entramado de la data se realizó 
 ## Muestreo y lectura de la data
 El código consiste básicamente en un ciclo el cual estará revisando constantemente un flag que al activarse leerá la data proveniente del circuito de protección y realizará el entramado y transmisión de la data. El flag es activado mediante una interrupción de tiempo, el cual fue configurado para que se active a la frecuencia de muestreo.
 
-###  CODIGO DEL MAIN
+### CODIGO MAIN
 
 Para la lectura de los canales analógicos, se habilitaron dos canales del ADC, los cuales pertenecen a los puertos **PTF0** y **PTF1**, estos se encargarán de tomar la data y guardarla en la variable declarada como “char byte [4]”, donde cada casilla del arreglo es 1 byte y la data que representa 1 canal analógico es de 2 bytes, por lo que dicha variable almacenará la data de ambos canales. 
 
@@ -11,7 +11,7 @@ Para la lectura de los canales analógicos, se habilitaron dos canales del ADC, 
 
 Antes de enviar la data mediante puerto serial fue necesario establecer un protocolo de comunicación de manera que se pueda garantizar que la data sea enviada de la forma correcta. EL ADC almacena por defecto la data de la siguiente manera:
 
-### 0000XXXX   XXXXXXXX   0000XXXX   XXXXXXXX   
+### 0000XXXX   XXXXXXXX   0000XXXX   XXXXXXXX  
 
 Para poder enviar la data de forma segura, se tomó como protocolo de comunicación la siguiente estructura:
 
