@@ -53,7 +53,7 @@ fopen(puerto); %abre el puerto
 Debe notarse que el nombre del puerto debe ser el mismo al que se conecte el DEMOQE (en nuestro caso 'COM8') o no se recibirán datos. De igual forma el baudrate debe coincidir con el usado en el protocolo de comunicación requerido para el muestreo deseado, es decir, el mismo que en el DEMOQE('BaudRate',115200,).
 La función “Osciloscopio_20_OpeningFcn(hObject, ~, handles, varargin)” es una función generada automáticamente por matlab que se ejecuta siempre con la apertura de la aplicación; por ello se escogio para incluir la delaración e inicialización de las variables necesarias para ala operación del código general.
 
-## Parte 2: callback a Graficar
+## Parte 2: Callback a Graficar
 En el desarrollo de GUI de matlab el equivalente a las interrupciones son los callbacks. Por ello para la ejecución de la aplicación se escogio el callback del boton graficar en la interfaz como cuerpo principal del código.
 Esto significa que, al presionar Graficar en la aplicación, se inicia el código escrito en la función “Graficar_Callback(~, ~, handles)”.
 
@@ -110,13 +110,13 @@ Es importante notar que los valores de los datos pasaron por una conversión ana
 
 Lo último que se ejecuta en el ciclo es una revisión del estado de los selectores de la interfaz que le dicen a la aplicación que canales se deben mostrar en la gráfica.
 
-## Parte 3:Creación y callbacks de las demás funciones del código
+## Parte 3: Creación y callbacks de las demás funciones del código
 
 Al ser una aplicación realizada mediante la interfaz "guide" de matlab, esta genera de forma automática una función de creación para cada selector, imágen o botón que se incluya en la interfaz que verá el usuario. Esats no se modificaron porque se actualizan de manera automática por matlab al editar la figura .fig mediante la interfaz "guide" para configurar cada parte de la interfaz a coincidir con la figura editada.
 
 Los callbacks de los selectores modifican sus valores que son revisados por los ciclos en la función de callback de Graficar para ajustar el estado de la aplicación como sea deseado. Sin embargo en los callback de los selectores de Amplitud de canal y de Base de Tiempo se incluyó código adicional que le da acceso a esos callback a las variables globales que configuran cada uno d eesos parámetros y las modifican como sea necesario segun indique el selector.
 
-## Parte 4:Solicitud de cierre de la Aplicación
+## Parte 4: Solicitud de cierre de la Aplicación
 
 Al cerrar la aplicación es necesario que esta deje disponible el puerto serial utilizado porque si no este queda ocupado. Por ello en la función de solicitud de cierre de la aplicación "Osciloscopio_CloseRequestFcn(hObject, eventdata, handles)" se incluyó un segmento extra de código que de forma automática pone el selector de On/Off en el valor para Off, limpia los datos de los instrumentos (estos son los del puerto usado) y elimina el objeto de la aplicación correspondiente al puerto.
 
