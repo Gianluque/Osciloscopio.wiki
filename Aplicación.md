@@ -106,15 +106,15 @@ Para generar el efecto "móvil" de una gráfica de osciloscopio estos datos se v
         ch2_plot(1)=bin2dec(chauxAlog2)*Amplitud_ch2*dac;
 ```
 
-Es importante notar que los valores de los datos pasaron por una conversión analógica-digital en el microprocesador a una presición de 12 bits. Por ello antes de graficar los valores desentramados es necesario multiplicarlos por un factor que termina de regresar la conversión. En nuestro caso es el valor guardado en la variable global "dac" que se pueve ver en el segmento de código superior.
+Es importante notar que los valores de los datos pasaron por una conversión analógica-digital en el microprocesador a una presición de 12 bits. Por ello antes de graficar los valores desentramados es necesario multiplicarlos por un factor que termina de regresar la conversión. En nuestro caso es el valor guardado en la variable global "dac" que se puede ver en el segmento de código superior.
 
 Lo último que se ejecuta en el ciclo es una revisión del estado de los selectores de la interfaz que le dicen a la aplicación que canales se deben mostrar en la gráfica.
 
 ## Parte 3: Creación y callbacks de las demás funciones del código
 
-Al ser una aplicación realizada mediante la interfaz "guide" de matlab, esta genera de forma automática una función de creación para cada selector, imágen o botón que se incluya en la interfaz que verá el usuario. Esats no se modificaron porque se actualizan de manera automática por matlab al editar la figura .fig mediante la interfaz "guide" para configurar cada parte de la interfaz a coincidir con la figura editada.
+Al ser una aplicación realizada mediante la interfaz "guide" de matlab, esta genera de forma automática una función de creación para cada selector, imágen o botón que se incluya en la interfaz que verá el usuario. Estas no se modificaron porque se actualizan de manera automática por matlab al editar la figura .fig mediante la interfaz "guide" para configurar cada parte de la interfaz a coincidir con la figura editada.
 
-Los callbacks de los selectores modifican sus valores que son revisados por los ciclos en la función de callback de Graficar para ajustar el estado de la aplicación como sea deseado. Sin embargo en los callback de los selectores de Amplitud de canal y de Base de Tiempo se incluyó código adicional que le da acceso a esos callback a las variables globales que configuran cada uno d eesos parámetros y las modifican como sea necesario segun indique el selector.
+Los callbacks de los selectores modifican sus valores que son revisados por los ciclos en la función de callback de Graficar para ajustar el estado de la aplicación como sea deseado. Sin embargo en los callback de los selectores de Amplitud de canal y de Base de Tiempo se incluyó código adicional que le da acceso a esos callback a las variables globales que configuran cada uno de esos parámetros y las modifican como sea necesario segun indique el selector.
 
 ## Parte 4: Solicitud de cierre de la Aplicación
 
