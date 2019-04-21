@@ -52,7 +52,7 @@ fopen(puerto); %abre el puerto
 ```
 Debe notarse que el nombre del puerto debe ser el mismo al que se conecte el DEMOQE (en nuestro caso 'COM8') o no se recibirán datos. De igual forma el baudrate debe coincidir con el usado en el protocolo de comunicación requerido para el muestreo deseado, es decir, el mismo que en el DEMOQE('BaudRate',115200,).
 La función “Osciloscopio_20_OpeningFcn(hObject, ~, handles, varargin)” es una función generada automáticamente por matlab que se ejecuta siempre con la apertura de la aplicación; por ello se escogio para incluir la delaración e inicialización de las variables necesarias para ala operación del código general.
-##Parte 2: callback a Graficar:
+## Parte 2: callback a Graficar:
 En el desarrollo de GUI de matlab el equivalente a las interrupciones son los callbacks. Por ello para la ejecución de la aplicación se escogio el callback del boton graficar en la interfaz como cuerpo principal del código.
 Esto significa que, al presionar Graficar en la aplicación, se inicia el código escrito en la función “Graficar_Callback(~, ~, handles)”.
 Esta función declara las variables globales y auxiliares a usar y luego inicia un ciclo “infinito” que se encarga de recolectar, desentramar y graficar los datos recibidos del microprocesador siguiendo los parámetros que el usuario indique mediante la interfaz gráfica; adicionalmente se encarga de “flushear” o limpiar cada cierto número de repeticiones los datos guardados en el objeto puerto para evitar graficar datos “viejos” y tener una gráfica en tiempo real.
