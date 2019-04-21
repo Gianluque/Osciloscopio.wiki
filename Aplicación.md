@@ -55,11 +55,13 @@ La función “Osciloscopio_20_OpeningFcn(hObject, ~, handles, varargin)” es u
 ## Parte 2: callback a Graficar:
 En el desarrollo de GUI de matlab el equivalente a las interrupciones son los callbacks. Por ello para la ejecución de la aplicación se escogio el callback del boton graficar en la interfaz como cuerpo principal del código.
 Esto significa que, al presionar Graficar en la aplicación, se inicia el código escrito en la función “Graficar_Callback(~, ~, handles)”.
+
 Esta función declara las variables globales y auxiliares a usar y luego inicia un ciclo “infinito” que se encarga de recolectar, desentramar y graficar los datos recibidos del microprocesador siguiendo los parámetros que el usuario indique mediante la interfaz gráfica; adicionalmente se encarga de “flushear” o limpiar cada cierto número de repeticiones los datos guardados en el objeto puerto para evitar graficar datos “viejos” y tener una gráfica en tiempo real.
+
 Es importante notar que, por la manera en la que opera matlab, el botón Graficar se configuró en la interfaz “guide” del programa para aceptar callbacks o interrupciones. Esto significa que, si el usuario realiza un cambio en algun control de la GUI, cada vez que el ciclo grafica (cuando se ejecuta el comando drawnow) se interrumpe el ciclo y se ejecutan los callback que esten acumulados.
 El efecto obtenido es que al cambiar un parámetro en la interfaz este se ve reflejado rápidamente en la gráfica.
 La condición que mantiene el ciclo como “infinito” es la revisión del estado del selector On/Off en la GUI cuyo “handles” tendrá valor 1 para On y 0 para Off. Mientras el selector este en On el ciclo se repetirá indefinidamente.
-Al iniciar el ciclo toma datos del objeto puerto y los guarda en un “buffer” tras lo cual revisa cuantos ciclos van y de ser necesario limpia la memoria del puerto:
+Al iniciar el ciclo toma datos del objeto puerto y los guarda en un “buffer” auxiliar aux tras lo cual revisa cuantos ciclos van y de ser necesario limpia la memoria del puerto:
 ```C
     %busqueda de inicio y adquisicion de bytes
     aux=fread(puerto,[1,buffersize],'uint8'); 
